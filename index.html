@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>Step Quest</title>
+<meta name="description" content="StairMaster workout checkpoint tracker" />
+
+<!-- PWA / iOS install support -->
+<meta name="theme-color" content="#5cc9f5" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Step Quest" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+
+<!-- Fonts: Press Start 2P for headings, system font for readable body/numbers -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ======================================================================
+       SCREEN: HOME
+       ====================================================================== -->
+  <section class="screen active" id="screen-home" data-screen="home">
+    <div class="home-logo">
+      <h1 class="title">🏔️ STEP QUEST</h1>
+      <div class="subtitle">STAIRMASTER CHECKPOINT TRACKER</div>
+    </div>
+
+    <!-- Resume banner only shown when a draft workout exists -->
+    <div class="panel resume-banner hidden" id="resume-banner">
+      <p class="center-text" style="margin:0 0 10px;font-family:var(--font-heading);font-size:12px;">
+        WORKOUT IN PROGRESS
+      </p>
+      <button class="btn-huge btn-blue" id="btn-resume" type="button">▶ RESUME WORKOUT</button>
+    </div>
+
+    <button class="btn-huge btn-primary" id="btn-start" type="button">🔥 START WORKOUT</button>
+
+    <div class="stat-row">
+      <div class="panel stat-card">
+        <span class="stat-label">LAST TOTAL</span>
+        <span class="stat-value" id="stat-last">—</span>
+      </div>
+      <div class="panel stat-card">
+        <span class="stat-label">ALL-TIME BEST</span>
+        <span class="stat-value" id="stat-best">—</span>
+      </div>
+    </div>
+
+    <button class="btn-big btn-yellow" id="btn-history" type="button">📜 HISTORY</button>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN: WORKOUT (core screen)
+       ====================================================================== -->
+  <section class="screen" id="screen-workout" data-screen="workout">
+    <div class="topbar">
+      <button class="icon-btn" id="btn-workout-home" type="button" aria-label="Back to home">🏠</button>
+      <span class="heading">CLIMB TIME</span>
+    </div>
+
+    <div class="panel workout-header">
+      <div class="wh-total"><span id="wh-total-value">0</span> flights so far</div>
+      <span class="wh-round" id="wh-round-label">ROUND 1 OF 6</span>
+    </div>
+
+    <div class="checkpoint-list" id="checkpoint-list">
+      <!-- Checkpoint cards are rendered here by app.js -->
+    </div>
+
+    <div class="log-footer">
+      <button class="btn-huge btn-primary" id="btn-log-workout" type="button" disabled>
+        ✅ LOG WORKOUT
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN: LOG WORKOUT FORM
+       ====================================================================== -->
+  <section class="screen" id="screen-logform" data-screen="logform">
+    <div class="topbar">
+      <button class="icon-btn" id="btn-logform-back" type="button" aria-label="Back to workout">⬅️</button>
+      <span class="heading">FINISH UP</span>
+    </div>
+
+    <div class="panel">
+      <div class="field">
+        <label class="field-label" for="input-steps">STEPS (optional, from machine)</label>
+        <input type="number" id="input-steps" inputmode="numeric" placeholder="e.g. 2667" min="0" />
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="input-duration">DURATION</label>
+        <input type="text" id="input-duration" value="30:00" inputmode="numeric" />
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label class="field-label" for="input-notes">NOTES (optional)</label>
+        <textarea id="input-notes" placeholder="Felt strong today..."></textarea>
+      </div>
+    </div>
+
+    <button class="btn-huge btn-primary" id="btn-confirm-log" type="button">🏁 CONFIRM &amp; LOG</button>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN: VICTORY
+       ====================================================================== -->
+  <section class="screen" id="screen-victory" data-screen="victory">
+    <div class="panel victory-banner">
+      <p class="vb-title">🎉 QUEST COMPLETE! 🎉</p>
+      <div class="vb-total"><span id="victory-total">0</span> FLIGHTS</div>
+      <div class="vb-sub" id="victory-date">—</div>
+    </div>
+
+    <div class="panel">
+      <p style="font-family:var(--font-heading);font-size:11px;margin:0 0 10px;">SPLITS</p>
+      <svg class="bar-chart" id="victory-chart" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="panel">
+      <p style="font-family:var(--font-heading);font-size:10px;margin:0 0 10px;">MARKDOWN ROW</p>
+      <div class="copy-box" id="copy-box">—</div>
+      <p class="copied-flag" id="copied-flag">✅ ROW COPIED</p>
+      <button class="btn-small btn-blue" id="btn-copy-again" type="button" style="width:100%;margin-top:10px;">📋 COPY AGAIN</button>
+    </div>
+
+    <p class="small-note">Paste it into Fitness and StairMaster Log in the vault</p>
+
+    <button class="btn-huge btn-yellow" id="btn-victory-home" type="button">🏠 BACK HOME</button>
+  </section>
+
+  <!-- ======================================================================
+       SCREEN: HISTORY
+       ====================================================================== -->
+  <section class="screen" id="screen-history" data-screen="history">
+    <div class="topbar">
+      <button class="icon-btn" id="btn-history-back" type="button" aria-label="Back to home">🏠</button>
+      <span class="heading">HISTORY</span>
+    </div>
+
+    <div class="panel hidden" id="history-chart-panel">
+      <p style="font-family:var(--font-heading);font-size:10px;margin:0 0 10px;">RECENT TOTALS</p>
+      <svg class="bar-chart" id="history-chart" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+
+    <div class="checkpoint-list" id="history-list">
+      <!-- Session cards rendered here by app.js -->
+    </div>
+  </section>
+
+</div>
+
+<!-- Hidden template for a checkpoint card's inner climb-scene SVG, cloned by app.js -->
+<template id="tpl-climb-scene">
+  <div class="climb-scene">
+    <svg class="anim-layer" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+      <!-- Sky gradient background handled by CSS on parent -->
+
+      <!-- Sun creeping across the sky -->
+      <g class="sun-track">
+        <circle cx="0" cy="30" r="16" fill="#ffd93d" stroke="#1a1a2e" stroke-width="3"/>
+      </g>
+
+      <!-- Drifting pixel clouds -->
+      <g class="cloud c1" transform="translate(0,20)">
+        <rect x="0" y="10" width="34" height="10" fill="#ffffff" stroke="#1a1a2e" stroke-width="2"/>
+        <rect x="8" y="2" width="20" height="10" fill="#ffffff" stroke="#1a1a2e" stroke-width="2"/>
+      </g>
+      <g class="cloud c2" transform="translate(0,55)">
+        <rect x="0" y="8" width="26" height="8" fill="#ffffff" stroke="#1a1a2e" stroke-width="2"/>
+        <rect x="6" y="1" width="14" height="8" fill="#ffffff" stroke="#1a1a2e" stroke-width="2"/>
+      </g>
+      <g class="cloud c3" transform="translate(0,5)">
+        <rect x="0" y="6" width="20" height="7" fill="#ffffff" stroke="#1a1a2e" stroke-width="2"/>
+      </g>
+
+      <!-- Endless staircase, scrolling downward under the climber -->
+      <g class="stairs-scroll">
+        <g fill="#c68642" stroke="#1a1a2e" stroke-width="2">
+          <rect x="0"   y="150" width="300" height="14"/>
+          <rect x="0"   y="122" width="230" height="14"/>
+          <rect x="0"   y="94"  width="160" height="14"/>
+          <rect x="0"   y="66"  width="90"  height="14"/>
+          <rect x="0"   y="38"  width="230" height="14"/>
+          <rect x="0"   y="10"  width="160" height="14"/>
+          <rect x="0"   y="-18" width="90"  height="14"/>
+          <rect x="0"   y="-46" width="230" height="14"/>
+        </g>
+      </g>
+
+      <!-- The pixel climber, bobbing in place while stairs scroll beneath -->
+      <g class="climber" transform="translate(150,100)">
+        <!-- legs -->
+        <rect x="-8" y="14" width="6" height="10" fill="#1a1a2e"/>
+        <rect x="4" y="14" width="6" height="10" fill="#1a1a2e"/>
+        <!-- body -->
+        <rect x="-10" y="-6" width="22" height="20" fill="#ff5252" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- arms -->
+        <rect x="-16" y="-2" width="6" height="12" fill="#ff5252" stroke="#1a1a2e" stroke-width="2"/>
+        <rect x="12" y="-2" width="6" height="12" fill="#ff5252" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- head -->
+        <rect x="-8" y="-22" width="18" height="18" fill="#ffd6a5" stroke="#1a1a2e" stroke-width="2"/>
+        <!-- headband -->
+        <rect x="-8" y="-22" width="18" height="5" fill="#ff5252"/>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "Step Quest",
+  "short_name": "StepQuest",
+  "description": "StairMaster workout checkpoint tracker — an 8-bit adventure up an endless staircase.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#5cc9f5",
+  "theme_color": "#5cc9f5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

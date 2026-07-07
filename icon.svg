@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Step Quest app icon: 8-bit pixel mountain/staircase with a climber, sky-blue background. -->
+  <rect width="64" height="64" fill="#5cc9f5"/>
+
+  <!-- sun -->
+  <rect x="6" y="6" width="10" height="10" fill="#ffd93d" stroke="#1a1a2e" stroke-width="1"/>
+
+  <!-- clouds -->
+  <rect x="34" y="10" width="14" height="5" fill="#ffffff"/>
+  <rect x="38" y="6" width="8" height="5" fill="#ffffff"/>
+
+  <!-- staircase ascending to the right -->
+  <g fill="#c68642" stroke="#1a1a2e" stroke-width="1">
+    <rect x="4"  y="52" width="14" height="8"/>
+    <rect x="18" y="44" width="14" height="8"/>
+    <rect x="32" y="36" width="14" height="8"/>
+    <rect x="46" y="28" width="14" height="8"/>
+  </g>
+
+  <!-- grass strip -->
+  <rect x="0" y="58" width="64" height="6" fill="#4caf50"/>
+
+  <!-- pixel climber near the top step -->
+  <g transform="translate(46,14)">
+    <rect x="2" y="10" width="3" height="6" fill="#1a1a2e"/>
+    <rect x="7" y="10" width="3" height="6" fill="#1a1a2e"/>
+    <rect x="0" y="2" width="12" height="10" fill="#ff5252" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="2" y="-8" width="8" height="10" fill="#ffd6a5" stroke="#1a1a2e" stroke-width="1"/>
+    <rect x="2" y="-8" width="8" height="3" fill="#ff5252"/>
+  </g>
+</svg>

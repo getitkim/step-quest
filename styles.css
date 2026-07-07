@@ -1,0 +1,687 @@
+/* ==========================================================================
+   Step Quest — styles.css
+   Bright 8-bit NES daytime adventure theme.
+   Sky blue background, pixel clouds, grass greens, warm sun yellows,
+   chunky black-outlined UI blocks with hard offset shadows.
+   ========================================================================== */
+
+:root {
+  /* -- Palette -------------------------------------------------------- */
+  --sky: #5cc9f5;
+  --sky-deep: #3aa8e0;
+  --grass: #4caf50;
+  --grass-deep: #2e7d32;
+  --sun: #ffd93d;
+  --sun-deep: #ffb300;
+  --ink: #1a1a2e;
+  --white: #fffdf7;
+  --cream: #fff6d8;
+  --red: #ff5252;
+  --red-deep: #c62828;
+  --blue-btn: #4fc3f7;
+  --blue-btn-deep: #0288d1;
+  --green-btn: #7ed957;
+  --green-btn-deep: #4c9a2a;
+  --purple: #b388ff;
+  --purple-deep: #7c4dff;
+  --grey-lock: #9aa0a6;
+  --grey-lock-deep: #6b7076;
+
+  /* -- Fonts ------------------------------------------------------------ */
+  --font-heading: "Press Start 2P", monospace;
+  --font-body: "Segoe UI", Verdana, Arial, sans-serif;
+
+  /* -- Shared metrics ---------------------------------------------------- */
+  --border-thick: 4px;
+  --radius: 10px;
+  --shadow-offset: 6px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, var(--sky) 0%, var(--sky) 55%, var(--grass) 55%, var(--grass-deep) 100%);
+  background-attachment: fixed;
+  font-family: var(--font-body);
+  color: var(--ink);
+  overflow-x: hidden;
+  /* Prevent iOS rubber-band from revealing white edges */
+  overscroll-behavior-y: none;
+}
+
+h1, h2, h3, .heading {
+  font-family: var(--font-heading);
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+/* Utility: pixelated rendering for crisp 8-bit SVG edges */
+.pixelated {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+/* ==========================================================================
+   Layout / screens
+   ========================================================================== */
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  position: relative;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  flex: 1;
+  gap: 16px;
+  animation: screen-in 0.25s ease-out;
+}
+
+.screen.active {
+  display: flex;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Chunky NES-style panel / card
+   ========================================================================== */
+
+.panel {
+  background: var(--white);
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+  padding: 16px;
+}
+
+/* ==========================================================================
+   Buttons — chunky game cartridge style
+   ========================================================================== */
+
+button {
+  font-family: var(--font-heading);
+  cursor: pointer;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
+  padding: 14px 18px;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+  touch-action: manipulation;
+}
+
+button:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(4px, 4px);
+}
+
+.btn-primary {
+  background: var(--green-btn);
+}
+.btn-primary:hover:not(:disabled) { background: var(--green-btn); }
+
+.btn-blue { background: var(--blue-btn); }
+.btn-yellow { background: var(--sun); }
+.btn-red { background: var(--red); color: var(--white); }
+.btn-purple { background: var(--purple); }
+
+.btn-huge {
+  font-size: 22px;
+  padding: 26px 20px;
+  width: 100%;
+  line-height: 1.6;
+}
+
+.btn-big {
+  font-size: 16px;
+  padding: 18px;
+  width: 100%;
+}
+
+.btn-small {
+  font-size: 11px;
+  padding: 10px 12px;
+}
+
+.btn-play {
+  font-size: 28px;
+  padding: 16px 28px;
+  background: var(--sun);
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+.btn-row button {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Home screen
+   ========================================================================== */
+
+.home-logo {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.home-logo .title {
+  font-size: 30px;
+  color: var(--white);
+  text-shadow: 3px 3px 0 var(--ink);
+  margin: 0;
+}
+
+.home-logo .subtitle {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--ink);
+  margin-top: 10px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-card {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-card .stat-label {
+  font-family: var(--font-heading);
+  font-size: 9px;
+  color: var(--grass-deep);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-card .stat-value {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 28px;
+}
+
+.resume-banner {
+  background: var(--sun);
+  animation: pulse-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink); }
+  50% { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink), 0 0 0 6px rgba(255,255,255,0.5); }
+}
+
+/* ==========================================================================
+   Workout screen — header
+   ========================================================================== */
+
+.workout-header {
+  background: var(--ink);
+  color: var(--white);
+  text-align: center;
+  padding: 12px;
+}
+
+.workout-header .wh-total {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.workout-header .wh-round {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  color: var(--sun);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ==========================================================================
+   Checkpoint cards
+   ========================================================================== */
+
+.checkpoint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkpoint-card {
+  padding: 14px;
+  transition: opacity 0.2s ease;
+}
+
+.checkpoint-card.locked {
+  opacity: 0.45;
+  filter: grayscale(0.5);
+}
+
+.cp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cp-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+}
+
+.cp-state-icon {
+  font-size: 20px;
+}
+
+.cp-filled-value {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+.cp-filled-split {
+  font-size: 13px;
+  color: var(--grass-deep);
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.cp-active-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.cp-countdown {
+  font-size: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.cp-countdown.overtime {
+  color: var(--red-deep);
+}
+
+/* ==========================================================================
+   The Fun Graphic — pixel climber tower scene
+   ========================================================================== */
+
+.climb-scene {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  margin-top: 10px;
+  border: var(--border-thick) solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: linear-gradient(to bottom, #7fd8ff 0%, #bdeeff 100%);
+}
+
+.climb-scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Pause all scene animation when tab hidden or explicitly paused */
+.climb-scene.paused .anim-layer,
+.climb-scene.paused .anim-layer * {
+  animation-play-state: paused !important;
+}
+
+.sun-track {
+  animation: sun-cross linear;
+  animation-duration: 300s; /* overridden inline to match 5:00 */
+}
+@keyframes sun-cross {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(110%); }
+}
+
+.cloud {
+  animation: cloud-drift linear infinite;
+}
+.cloud.c1 { animation-duration: 22s; }
+.cloud.c2 { animation-duration: 30s; }
+.cloud.c3 { animation-duration: 26s; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(120%); }
+  to { transform: translateX(-40%); }
+}
+
+.stairs-scroll {
+  animation: stairs-down linear infinite;
+  animation-duration: 1.4s;
+}
+@keyframes stairs-down {
+  from { transform: translateY(-40px); }
+  to { transform: translateY(0px); }
+}
+
+.climber {
+  animation: climber-bob 0.5s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+@keyframes climber-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+
+.altitude-bar-wrap {
+  margin-top: 10px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  height: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.altitude-bar-fill {
+  height: 100%;
+  background: repeating-linear-gradient(45deg, var(--sun), var(--sun) 8px, var(--sun-deep) 8px, var(--sun-deep) 16px);
+  width: 0%;
+  transition: width 0.3s linear;
+}
+
+.altitude-bar-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 9px;
+  color: var(--ink);
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
+}
+
+/* ==========================================================================
+   Number entry
+   ========================================================================== */
+
+.entry-display {
+  font-size: 46px;
+  font-weight: 800;
+  text-align: center;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  padding: 10px;
+  margin: 10px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.entry-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.entry-grid button {
+  font-size: 14px;
+  padding: 14px 6px;
+}
+
+/* ==========================================================================
+   Sticky footer / log button
+   ========================================================================== */
+
+.log-footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  /* solid backdrop so the button never floats transparently over cards */
+  background: var(--grass, #3f9b3f);
+  padding: 10px 0 calc(env(safe-area-inset-bottom) + 10px);
+  border-top: 4px solid var(--ink, #16161d);
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ==========================================================================
+   Log form
+   ========================================================================== */
+
+.field-label {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+input[type="text"],
+input[type="number"] {
+  font-family: var(--font-body);
+  font-size: 18px;
+  width: 100%;
+  padding: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+textarea {
+  font-family: var(--font-body);
+  font-size: 16px;
+  width: 100%;
+  padding: 12px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--white);
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ==========================================================================
+   Victory screen
+   ========================================================================== */
+
+.victory-banner {
+  text-align: center;
+  padding: 20px 10px;
+  background: linear-gradient(135deg, var(--sun) 0%, var(--sun-deep) 100%);
+  animation: banner-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes banner-shimmer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.victory-banner .vb-title {
+  font-size: 20px;
+  margin: 0 0 8px;
+  text-shadow: 2px 2px 0 var(--white);
+}
+
+.victory-banner .vb-total {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.victory-banner .vb-sub {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  margin-top: 8px;
+}
+
+.copy-box {
+  font-family: monospace;
+  font-size: 11px;
+  background: var(--ink);
+  color: #b8ffb8;
+  padding: 12px;
+  border-radius: 8px;
+  word-break: break-all;
+  border: 3px solid var(--ink);
+  user-select: all;
+}
+
+.copied-flag {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  color: var(--grass-deep);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Splits bar chart (victory + history)
+   ========================================================================== */
+
+.bar-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   History screen
+   ========================================================================== */
+
+.history-item {
+  padding: 14px;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-date {
+  font-family: var(--font-heading);
+  font-size: 12px;
+}
+
+.history-total {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.history-splits {
+  font-size: 13px;
+  color: #555;
+  margin-top: 6px;
+}
+
+.history-meta {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.history-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--ink);
+}
+
+.empty-state .emoji {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   Top bar (back button + screen title) used on non-home screens
+   ========================================================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar .heading {
+  font-size: 14px;
+  flex: 1;
+  color: var(--white);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.icon-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Misc helpers
+   ========================================================================== */
+
+.center-text { text-align: center; }
+.small-note { font-size: 12px; color: #555; text-align: center; }
+.hidden { display: none !important; }
+
+/* Small screens: keep everything comfortable at arm's length */
+@media (max-width: 360px) {
+  .cp-countdown { font-size: 32px; }
+  .entry-display { font-size: 38px; }
+}
